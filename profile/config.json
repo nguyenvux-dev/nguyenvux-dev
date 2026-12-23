@@ -1,0 +1,26 @@
+{
+  "user": "nguyenvux-dev",
+  "name": "Vũ Đăng Nguyên",
+  "headline": "NGUYEN",
+  "role": "Backend Developer  /  Java + Spring Boot",
+  "location": "PTIT  ·  Vietnam",
+  "log": [
+    ["now", "Building GreenPhone, a store with stock across warehouses."],
+    ["learning", "Deciding where one service ends and another begins."],
+    ["shipped", "Connected my React portfolio to a Rust API on Render."],
+    ["2025", "Started studying Information Technology at PTIT."]
+  ],
+  "stack": ["Java","Spring Boot","Node.js","Express","Rust","MySQL","PostgreSQL","Redis","Docker","Linux","Nginx","Git","Actions","React","TypeScript","Vite"],
+  "projects": [
+    ["GreenPhone","rikkei-ojt-greenphone-ecommerce","Row locks keep two buyers from claiming the last phone.","TypeScript","Spring Boot · MySQL"],
+    ["TOEIC Flashcards","flash-card-toeic","Review 3,000 words with spaced repetition and sync across devices.","TypeScript","PWA · Cloud sync"],
+    ["PTIT Math","on-tap-toan-ptit","Practice calculus and probability with 600 questions across 17 tests.","HTML","Quiz · PTIT"],
+    ["Inventory API","devops-final-de004-vudangnguyen","Serve warehouse stock as JSON through an Nginx reverse proxy.","Java","MySQL · Nginx"]
+  ],
+  "links": {
+    "Portfolio": "https://nguyenvu81.netlify.app/",
+    "GitHub": "https://github.com/nguyenvux-dev",
+    "LinkedIn": "https://www.linkedin.com/in/dangnguyen-vu-083806392/",
+    "Email": "mailto:vudangnguyen206@gmail.com"
+  }
+}
