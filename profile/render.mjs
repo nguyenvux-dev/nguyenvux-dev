@@ -111,7 +111,7 @@ g.portrait{animation-name:portrait}@keyframes portrait{0%,99%,100%{opacity:.7;tr
   );
   header += t(444, 329, c.role, 31) + t(444, 375, c.location, 25, muted);
   await card(
-    "header",
+    "fullstack-header",
     420,
     header,
     c.name + " — " + c.role + " · " + c.location,
@@ -142,7 +142,7 @@ g.portrait{animation-name:portrait}@keyframes portrait{0%,99%,100%{opacity:.7;tr
       "drop",
     );
   });
-  await card("about", 329, log, c.log.map((l) => l[1]).join(" "));
+  await card("fullstack-about", 329, log, c.log.map((l) => l[1]).join(" "));
   function icon(label, x, y, size) {
     const slug =
       {
@@ -159,7 +159,7 @@ g.portrait{animation-name:portrait}@keyframes portrait{0%,99%,100%{opacity:.7;tr
     return `<path transform="translate(${x} ${y}) scale(${size / 24})" ${path ? 'fill="' + accent + '"' : 'fill="none" stroke="' + accent + '" stroke-width="2.5"'} d="${path || fallback[label] || "M2 2h20v20H2z"}"/>`;
   }
   await card(
-    "stack",
+    "fullstack-stack",
     394,
     title("Tech stack") +
       c.stack
