@@ -1,3 +1,4 @@
+import { night } from "./night.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as icons from "simple-icons";
@@ -322,45 +323,74 @@ g.portrait{animation-name:portrait}@keyframes portrait{0%,99%,100%{opacity:.7;tr
         });
     }
   }
-  await card(
-    "projects",
-    86,
-    title("Selected projects") +
-      t(1235, 53, "github.com/" + c.user, 23, muted, "end"),
-    "Selected projects",
-  );
-  for (const [i, [name, repo, desc, lang, tags]] of c.projects.entries()) {
-    const lines = [""];
-    for (const word of desc.split(" ")) {
-      if (lines.at(-1).length + word.length >= 39) lines.push("");
-      lines[lines.length - 1] = (lines.at(-1) + " " + word).trim();
-    }
-    let body = t(34, 59, name, 32) + t(590, 59, "↗", 34, accent, "end");
-    body += lines
-      .map((line, j) => t(34, 110 + j * 35, line, 23, muted))
-      .join("");
-    body +=
-      anim(
-        box(
-          36,
-          218,
-          16,
-          16,
-          { Java: "#b07219", TypeScript: "#3178c6", HTML: "#e34c26" }[lang],
-          8,
-        ),
-      ) +
-      t(66, 234, lang, 22) +
-      t(594, 234, tags, 21, accent, "end");
-    await card(
-      "project-" + i,
-      267,
-      body,
-      name + " — " + desc + " " + lang + " · " + tags,
-      630,
-      "https://github.com/" + c.user + "/" + repo,
+  const marker = (x, y, state) => {
+    if (state === "Practiced") return box(x, y, 20, 20, accent);
+    if (state === "Next")
+      return box(x, y, 20, 20, muted) + box(x + 3, y + 3, 14, 14, bg);
+    return anim(
+      box(x - 4, y - 4, 28, 28, accent, 6) +
+        box(x, y, 20, 20, bg) +
+        box(x + 4, y + 4, 12, 12, accent),
+      750,
+      "glow",
     );
-  }
+  };
+  let map = title("Full-Stack Roadmap");
+  ["Practiced", "Learning", "Next"].forEach((state, i) => {
+    const x = [720, 924, 1120][i];
+    map += marker(x, 32, state) + t(x + 35, 51, state, 22, muted);
+  });
+  const points = c.roadmap.map((_, i) => {
+    const row = Math.floor(i / 3);
+    return [36 + (row % 2 ? 2 - (i % 3) : i % 3) * 429, 90 + row * 106];
+  });
+  c.roadmap.forEach(([label, state], i) => {
+    const [x, y] = points[i];
+    if (i) {
+      const [px, py] = points[i - 1];
+      const dir = Math.sign(x - px);
+      const start = dir ? px + 175 + dir * 183 : x + 175;
+      map += seq(dir ? 7 : 4, (j) =>
+        anim(
+          box(
+            start + j * dir * 10 - 3,
+            (dir ? y + 32 : py + 73 + j * 9) - 3,
+            7,
+            7,
+            state === "Next" ? muted : colors[2],
+            1,
+          ),
+          i * 190 + j * 25,
+        ),
+      );
+    }
+    const fill = state === "Next" ? bg : colors[0];
+    map += anim(
+      box(x, y, 350, 64, state === "Learning" ? accent : line, 12) +
+        box(x + 2, y + 2, 346, 60, fill, 10) +
+        marker(x + 24, y + 22, state) +
+        t(x + 65, y + 41, label, 26, state === "Learning" ? accent : ink),
+      i * 190,
+      "drop",
+    );
+  });
+  await card(
+    "roadmap",
+    84 + 106 * Math.ceil(c.roadmap.length / 3),
+    map,
+    "Full-Stack Roadmap. " +
+      c.roadmap.map(([name, state]) => name + " (" + state + ")").join(", "),
+  );
+  await card(
+    "beyond",
+    290,
+    title("Beyond Coding") +
+      c.beyond
+        .map((line, i) => t(36, 117 + i * 48, line, 25, i === 2 ? accent : ink))
+        .join("") +
+      night(),
+    "Beyond Coding. " + c.beyond.join(" "),
+  );
   for (const [label, url] of Object.entries(c.links)) {
     await card(
       label.toLowerCase(),
@@ -393,7 +423,7 @@ function markup(preview) {
       const width = w === 1280 ? 100 : w === 630 ? 49 : 23;
       const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${path}-dark.svg"><img src="${path}-light.svg" width="${width}%" alt="${esc(alt)}"></picture>`;
       const item = url ? `<a href="${esc(url)}">${pic}</a>` : pic;
-      const start = rows[i - 1]?.w !== w || w === 1280 || id === "project-2";
+      const start = rows[i - 1]?.w !== w || w === 1280;
       return (start && i ? (preview ? "</p><p>" : "\n\n") : "") + item;
     })
     .join(" ")
