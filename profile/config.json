@@ -10,7 +10,7 @@
     ["shipped", "Connected my React portfolio to a Rust API on Render."],
     ["2025", "Started studying Information Technology at PTIT."]
   ],
-  "stack": ["React","TypeScript","Vite","Java","Spring Boot","Node.js","Express","Rust","MySQL","PostgreSQL","Redis","Docker","Linux","Nginx","Git","Actions"],
+  "stack": ["React","TypeScript","Vite","Java","Spring Boot","Node.js","Express","MySQL","Redis","Docker","Linux","Nginx","Git","Actions"],
   "roadmap": [
     ["JavaScript", "Practiced"],
     ["TypeScript", "Practiced"],

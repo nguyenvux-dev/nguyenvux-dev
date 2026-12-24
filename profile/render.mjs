@@ -159,17 +159,17 @@ g.portrait{animation-name:portrait}@keyframes portrait{0%,99%,100%{opacity:.7;tr
     return `<path transform="translate(${x} ${y}) scale(${size / 24})" ${path ? 'fill="' + accent + '"' : 'fill="none" stroke="' + accent + '" stroke-width="2.5"'} d="${path || fallback[label] || "M2 2h20v20H2z"}"/>`;
   }
   await card(
-    "fullstack-stack",
+    "tech-stack",
     394,
     title("Tech stack") +
       c.stack
         .map((s, i) => {
-          const x = 36 + (i % 8) * 153,
-            y = 85 + Math.floor(i / 8) * 143;
+          const x = 36 + (i % 7) * 175,
+            y = 85 + Math.floor(i / 7) * 143;
           return anim(
-            box(x, y, 137, 130, colors[0], 16) +
-              icon(s, x + 41, y + 20, 54) +
-              t(x + 68, y + 108, s, 19, ink, "middle"),
+            box(x, y, 158, 130, colors[0], 16) +
+              icon(s, x + 52, y + 20, 54) +
+              t(x + 79, y + 108, s, 19, ink, "middle"),
             85 * i,
             "flip",
           );

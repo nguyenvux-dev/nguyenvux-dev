@@ -4,7 +4,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fullstack-about-dark.svg"><img src="profile/cards/fullstack-about-light.svg" width="100%" alt="Building GreenPhone with React, TypeScript and Java. Deciding where one service ends and another begins. Connected my React portfolio to a Rust API on Render. Started studying Information Technology at PTIT."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fullstack-stack-dark.svg"><img src="profile/cards/fullstack-stack-light.svg" width="100%" alt="React, TypeScript, Vite, Java, Spring Boot, Node.js, Express, Rust, MySQL, PostgreSQL, Redis, Docker, Linux, Nginx, Git, Actions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-dark.svg"><img src="profile/cards/tech-stack-light.svg" width="100%" alt="React, TypeScript, Vite, Java, Spring Boot, Node.js, Express, MySQL, Redis, Docker, Linux, Nginx, Git, Actions"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Repos: 40, Stars: 2, Followers: 1, PRs: 33, Issues: 1"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="HTML 51%, TypeScript 23%, Java 15%, JavaScript 7%, Python 2%, Other 2%"></picture>
 
