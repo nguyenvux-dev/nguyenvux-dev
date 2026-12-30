@@ -6,9 +6,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-dark.svg"><img src="profile/cards/tech-stack-light.svg" width="100%" alt="React, TypeScript, Vite, Java, Spring Boot, Node.js, Express, MySQL, Redis, Docker, Linux, Nginx, Git, Actions"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Repos: 40, Stars: 2, Followers: 1, PRs: 33, Issues: 1"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="HTML 51%, TypeScript 23%, Java 15%, JavaScript 7%, Python 2%, Other 2%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Repos: 41, Stars: 2, Followers: 1, PRs: 33, Issues: 1"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="HTML 51%, TypeScript 23%, Java 15%, JavaScript 7%, Python 2%, Other 2%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg"><img src="profile/cards/activity-light.svg" width="100%" alt="1059 contributions in 365 days. Current streak: 1 days. Longest: 13 days, 2026-11-08 / 2026-11-20."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg"><img src="profile/cards/activity-light.svg" width="100%" alt="1071 contributions in 365 days. Current streak: 2 days. Longest: 13 days, 2026-11-08 / 2026-11-20."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/roadmap-dark.svg"><img src="profile/cards/roadmap-light.svg" width="100%" alt="Full-Stack Roadmap. JavaScript (Practiced), TypeScript (Practiced), React (Practiced), Java Core (Practiced), Spring Boot (Practiced), REST APIs (Practiced), MySQL (Practiced), Redis (Practiced), Docker (Practiced), Microservices (Learning), Kafka (Next), Kubernetes (Next)"></picture>
 
